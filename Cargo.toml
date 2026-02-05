@@ -1,0 +1,35 @@
+[package]
+name = "kubelifeline"
+version = "0.1.0"
+edition = "2021"
+authors = ["Girardy raphael.girardy@outlook.com"]
+description = "Disaster Recovery CLI tool for Kubernetes clusters via SSH tunneling"
+license = "MIT"
+repository = "https://github.com/EvantAiI/kubelifeline"
+keywords = ["kubernetes", "ssh", "disaster-recovery", "kubectl"]
+categories = ["command-line-utilities"]
+
+# Ceci dit à Cargo de créer un binaire nommé 'kll' au lieu de 'kubelifeline'
+[[bin]]
+name = "kll"
+path = "src/main.rs"
+
+[dependencies]
+# On ajoutera les dépendances au fur et à mesure (clap, tokio, russh, etc.)
+
+# Configuration pour cargo-deb (packaging .deb)
+[package.metadata.deb]
+maintainer = "Girardy raphael.girardy@outlook.com"
+copyright = "2026, Girardy raphael.girardy@outlook.com"
+license-file = ["LICENSE", "4"]
+extended-description = """\
+Kube LifeLine (kll) is a disaster recovery tool that restores kubectl access \
+to a Kubernetes cluster when the main entry point (LoadBalancer/Ingress) is down. \
+It uses SSH as a backdoor to create a tunnel to the API Server."""
+depends = "$auto"
+section = "utility"
+priority = "optional"
+assets = [
+    ["target/release/kll", "usr/bin/", "755"],
+    ["README.md", "usr/share/doc/kubelifeline/", "644"],
+]
