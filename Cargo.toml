@@ -15,7 +15,10 @@ name = "kll"
 path = "src/main.rs"
 
 [dependencies]
-# On ajoutera les dépendances au fur et à mesure (clap, tokio, russh, etc.)
+serde = { version = "1.0.228", features = ["derive"] }
+toml = "0.8"
+thiserror = "1.0"
+async-trait = "0.1.89"
 
 # Configuration pour cargo-deb (packaging .deb)
 [package.metadata.deb]

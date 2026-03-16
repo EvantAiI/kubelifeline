@@ -1,0 +1,10 @@
+[[clusters]]
+name = "cluster"
+kubeconfig_path = "/etc/rancher/k3s/k3s.yaml"
+[[clusters.paths]]
+type = "ssh"
+host = "warpgate.pikudev.cloud"
+user = "root-kubernetes:k3s-mp100"
+port = 2222
+override_command = "ssh -p 22 admin@192.168.1.100 -W %h:%p"
+
